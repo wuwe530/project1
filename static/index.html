@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>汉字迷盒 · 猜字谜 AI 小助手</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ========== 侧边栏 ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="seal">谜</div>
+        <div class="brand-text">
+          <h1>汉字迷盒</h1>
+          <p>猜字谜 · AI 小助手</p>
+        </div>
+      </div>
+
+      <button class="btn-new" id="newSessionBtn" type="button">
+        <span class="plus">＋</span>新建会话
+      </button>
+
+      <div class="list-head">
+        <span>历史会话</span>
+        <button class="btn-icon" id="refreshBtn" type="button" title="刷新列表">⟳</button>
+      </div>
+
+      <ul class="session-list" id="sessionList"></ul>
+
+      <div class="sidebar-foot">
+        <span class="dot"></span>DeepSeek 驱动
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ========== 主区域 ========== -->
+    <main class="main">
+      <header class="topbar">
+        <button class="btn-icon menu-btn" id="menuBtn" type="button" title="会话列表">☰</button>
+        <div class="topbar-title" id="topbarTitle">汉字迷盒</div>
+        <button class="btn-icon danger" id="deleteBtn" type="button" title="删除当前会话" disabled>🗑</button>
+      </header>
+
+      <section class="chat" id="chatArea">
+        <div class="welcome" id="welcome" hidden>
+          <div class="welcome-seal">谜</div>
+          <h2>汉字迷盒</h2>
+          <p class="sub">我是专门陪你猜字谜的 AI 小助手，想玩哪一款？</p>
+
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-prompt="开始出题吧，先来一个简单的字谜">
+              <span class="s-icon">🎯</span>
+              <strong>开始出题</strong>
+              <em>先来个简单的热热身</em>
+            </button>
+            <button class="suggestion" type="button" data-prompt="来一个难度高一点的字谜，我要挑战一下">
+              <span class="s-icon">🔥</span>
+              <strong>挑战难度</strong>
+              <em>来一个难一点的字谜</em>
+            </button>
+            <button class="suggestion" type="button" data-prompt="给我讲讲猜字谜的常见技巧吧">
+              <span class="s-icon">📖</span>
+              <strong>解谜技巧</strong>
+              <em>讲讲猜字谜的思路</em>
+            </button>
+            <button class="suggestion" type="button" data-prompt="我想自己出一个字谜，你来猜猜看">
+              <span class="s-icon">✍️</span>
+              <strong>我来出题</strong>
+              <em>换我出题，你来猜</em>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="说「开始」，让 AI 出个字谜吧…（Enter 发送 / Shift + Enter 换行）"
+          ></textarea>
+          <button class="btn-send" id="sendBtn" type="button" disabled>发送</button>
+        </div>
+        <p class="hint">AI 生成的字谜仅供娱乐，谜底可能不唯一</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
